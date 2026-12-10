@@ -151,6 +151,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 4px;
 .confetti{position:fixed;top:-12px;z-index:98;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.9}}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#15803d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -732,5 +736,6 @@ renderPosChips();
 renderStars();
 renderAll();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
