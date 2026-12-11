@@ -533,14 +533,12 @@ function draw(){
     });
   });
 
-  /* Exibe cada time ordenado: goleiro → defesa → meio → ataque → sem posição */
+  /* Exibe cada time na ordem em que os jogadores foram adicionados
+     (do primeiro colocado até o último), sem reordenar por posição/nível. */
+  var addedOrder={};
+  state.players.forEach(function(p,i){ addedOrder[p.id]=i; });
   teams.forEach(function(team){
-    team.sort(function(a,b){
-      var pa=playerById(a), pb=playerById(b);
-      var oa=pa.position?POS_ORDER[pa.position]:9, ob=pb.position?POS_ORDER[pb.position]:9;
-      if(oa!==ob) return oa-ob;
-      return (pb.level||0)-(pa.level||0) || pa.name.localeCompare(pb.name,"pt-BR");
-    });
+    team.sort(function(a,b){ return addedOrder[a]-addedOrder[b]; });
   });
 
   state.result=teams; selectedSwap=null;
